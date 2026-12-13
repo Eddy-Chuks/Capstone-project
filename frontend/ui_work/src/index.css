@@ -1,0 +1,529 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  color-scheme: light;
+  --cream: #f4f0e7;
+  --cream-deep: #e9e1d2;
+  --paper: #fbf9f4;
+  --ink: #171715;
+  --ink-soft: #292824;
+  --muted: #777268;
+  --line: #ded7ca;
+  --accent: #a88752;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { min-width: 0; min-height: 100%; }
+html { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; background: var(--cream); color: var(--ink); font-family: var(--font-sans); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-serif); letter-spacing: -.025em; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; box-shadow: none !important; }
+input:focus, textarea:focus, select:focus { outline: 2px solid rgb(23 23 21 / .18) !important; outline-offset: 1px; border-color: var(--ink) !important; box-shadow: none !important; }
+
+/* Keep photographs and map embeds out of the media-free layout. */
+img, picture, iframe { display: none !important; }
+
+/* Global cream-and-black theme across public pages and authenticated portals. */
+.bg-blue-950, .bg-blue-900, .bg-slate-950, .bg-slate-900,
+.bg-slate-900\/90, .bg-slate-900\/70, .bg-slate-900\/60, .bg-slate-900\/50,
+.bg-slate-900\/40, .bg-blue-950\/90, .bg-blue-950\/80, .bg-blue-950\/60,
+.bg-blue-950\/50, .bg-blue-950\/40, .bg-blue-900\/80, .bg-blue-900\/60,
+.bg-blue-900\/50, .bg-blue-900\/40, .bg-blue-900\/30, .bg-blue-900\/20 {
+  background-color: var(--ink) !important;
+}
+.bg-slate-50, .bg-slate-100, .bg-white, .bg-white\/95,
+.bg-blue-50, .bg-blue-100, .bg-amber-50, .bg-emerald-50 {
+  background-color: var(--paper) !important;
+}
+.bg-slate-800, .bg-slate-700, .bg-slate-100\/80, .bg-blue-800 { background-color: var(--cream-deep) !important; }
+
+.text-blue-950, .text-slate-950, .text-slate-900, .text-slate-800,
+.text-slate-700, .text-blue-900 { color: var(--ink) !important; }
+.text-slate-600, .text-slate-500, .text-slate-400, .text-blue-700,
+.text-blue-600 { color: var(--muted) !important; }
+.text-emerald-400, .text-emerald-300, .text-emerald-500, .text-amber-400,
+.text-amber-500, .text-blue-400 { color: var(--accent) !important; }
+.text-white, .text-slate-100, .text-slate-200, .text-slate-300,
+.text-blue-50, .text-blue-100 { color: var(--paper) !important; }
+
+.bg-emerald-500, .bg-emerald-400, .bg-amber-500, .bg-amber-400,
+.bg-blue-600, .bg-blue-700 { background-color: var(--ink) !important; }
+.text-emerald-950, .text-emerald-900, .text-amber-950 { color: var(--paper) !important; }
+.bg-emerald-500\/10, .bg-emerald-500\/20, .bg-emerald-400\/10,
+.bg-amber-500\/10, .bg-amber-50, .bg-blue-900\/20 { background-color: var(--cream-deep) !important; }
+
+.border-blue-900, .border-blue-900\/60, .border-blue-900\/50,
+.border-blue-900\/40, .border-blue-900\/30, .border-blue-800,
+.border-slate-800, .border-slate-800\/80, .border-slate-700,
+.border-slate-200, .border-slate-300, .border-emerald-500\/20,
+.border-emerald-500\/30, .border-emerald-400, .border-amber-100 {
+  border-color: var(--line) !important;
+}
+
+.portal-shell { --portal-primary: var(--ink); --portal-primary-dark: #000; --portal-accent: var(--accent); --portal-accent-dark: #80643a; --portal-canvas: var(--cream); --portal-card: var(--paper); --portal-border: var(--line); --portal-text: var(--ink); --portal-muted: var(--muted); --portal-soft: var(--cream-deep); background: var(--cream) !important; color: var(--ink) !important; }
+.portal-main, .portal-main.bg-slate-50 { background: var(--cream) !important; }
+.portal-main .text-white { color: var(--ink) !important; }
+.portal-sidebar { background: var(--ink) !important; color: var(--paper) !important; }
+.portal-header { background: rgb(251 249 244 / .96) !important; border-color: var(--line) !important; }
+.portal-main .bg-slate-900\/70, .portal-main .bg-blue-950\/60,
+.portal-main .bg-white, .portal-main .bg-slate-50 { background: var(--paper) !important; border-color: var(--line) !important; }
+.portal-main a.bg-emerald-500, .portal-main button.bg-emerald-500,
+.portal-main a.bg-emerald-400, .portal-main button.bg-emerald-400,
+.portal-main button.bg-amber-500 { background: var(--ink) !important; color: var(--paper) !important; box-shadow: none !important; }
+.portal-main a.bg-emerald-500:hover, .portal-main button.bg-emerald-500:hover,
+.portal-main a.bg-emerald-400:hover, .portal-main button.bg-emerald-400:hover { background: #383630 !important; }
+.portal-main input, .portal-main textarea, .portal-main select,
+input, textarea, select { background: var(--paper) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+input::placeholder, textarea::placeholder { color: #999286 !important; }
+.portal-main table { border-color: var(--line) !important; }
+.portal-main thead { background: var(--cream-deep) !important; }
+.portal-main tbody tr { border-color: var(--line) !important; }
+.portal-main tbody tr:hover { background: #eee8dc !important; }
+
+/* A quieter, editorial component language. */
+.rounded-xl, .rounded-2xl { border-radius: 10px; }
+.dashboard-stat-card { border-radius: 14px !important; }
+.shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: 0 8px 24px rgb(23 23 21 / .07) !important; }
+a { transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
+::selection { background: var(--ink); color: var(--paper); }
+
+@media (max-width: 640px) {
+  .portal-main { padding: 1rem; }
+}
+
+
+/* Antique-gold accent layer: restrained highlights across the cream-and-black identity. */
+:root {
+  --accent: #a88752;
+  --accent-dark: #80643a;
+  --accent-soft: #eee5d5;
+  --accent-line: #d4c09d;
+}
+.portal-shell {
+  --portal-accent: var(--accent);
+  --portal-accent-dark: var(--accent-dark);
+}
+.bg-amber-500, .bg-amber-400,
+button.bg-amber-500, a.bg-amber-500 {
+  background-color: var(--accent) !important;
+  color: var(--ink) !important;
+}
+.bg-amber-500:hover, .bg-amber-400:hover,
+button.bg-amber-500:hover, a.bg-amber-500:hover {
+  background-color: var(--accent-dark) !important;
+  color: var(--paper) !important;
+}
+.text-amber-400, .text-amber-500, .text-yellow-400,
+.text-yellow-500 {
+  color: var(--accent) !important;
+}
+.border-amber-400, .border-amber-500, .border-yellow-400 {
+  border-color: var(--accent-line) !important;
+}
+.bg-amber-50, .bg-amber-500\/10, .bg-amber-500\/20 {
+  background-color: var(--accent-soft) !important;
+}
+input:focus, textarea:focus, select:focus,
+.portal-main input:focus, .portal-main textarea:focus, .portal-main select:focus {
+  outline-color: rgb(168 135 82 / .35) !important;
+  border-color: var(--accent) !important;
+}
+a:hover { color: var(--accent-dark); }
+::selection { background: var(--accent); color: var(--ink); }
+
+
+/* Media-free editorial layout: remove image/map surfaces and reclaim their space. */
+img, picture, iframe, source, canvas {
+  display: none !important;
+}
+
+/* Remove image-only tiles so gallery grids do not retain empty cells. */
+div:has(> img), div:has(> iframe) {
+  display: none !important;
+}
+
+/* Keep hero copy, but give the former media-backed hero areas a designed surface. */
+section:has(> img), section:has(> video) {
+  background:
+    radial-gradient(ellipse at 80% 15%, rgb(168 135 82 / .16), transparent 38%),
+    linear-gradient(135deg, #171715 0%, #292824 58%, #3b3327 100%) !important;
+}
+
+/* Media carousel locations become compact editorial feature panels. */
+div[class*="relative max-w-3xl mx-auto rounded-2xl"],
+div[class*="relative max-w-3xl mx-auto rounded-xl"] {
+  display: flex !important;
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--accent-line) !important;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 85% 15%, rgb(168 135 82 / .18), transparent 32%),
+    linear-gradient(135deg, #24221d, #171715) !important;
+}
+div[class*="relative max-w-3xl mx-auto rounded-2xl"]::before,
+div[class*="relative max-w-3xl mx-auto rounded-xl"]::before {
+  content: "EDDY'S COLLEGE  •  LEARNING, LEADERSHIP & COMMUNITY";
+  display: block;
+  max-width: 34rem;
+  color: #f4f0e7;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2.3vw, 1.7rem);
+  line-height: 1.5;
+  letter-spacing: .08em;
+  text-align: center;
+}
+
+/* Replace the home-page image feature with a typographic school-values panel. */
+div[class*="w-full sm:w-1/2 h-80"] {
+  display: flex !important;
+  height: auto !important;
+  min-height: 15rem;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border: 1px solid var(--accent-line) !important;
+  background: linear-gradient(145deg, #292824, #171715) !important;
+}
+div[class*="w-full sm:w-1/2 h-80"]::after {
+  content: "A PLACE TO DISCOVER\A A PURPOSE TO PURSUE";
+  white-space: pre-line;
+  color: var(--cream);
+  font: 600 clamp(1.2rem, 2.5vw, 2rem)/1.5 var(--font-serif);
+  letter-spacing: .06em;
+  text-align: center;
+}
+
+/* Replace the removed campus map with a compact location information panel. */
+div[class*="h-[450px]"] {
+  display: flex !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 2rem;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--accent-line) !important;
+  background: var(--paper) !important;
+}
+div[class*="h-[450px]"]::after {
+  content: "VISIT EDDY'S COLLEGE\A No. 15 Allen Avenue, Ikeja, Lagos, Nigeria";
+  white-space: pre-line;
+  text-align: center;
+  color: var(--ink);
+  font: 600 1.15rem/2 var(--font-sans);
+}
+
+/* Image galleries become content-led sections instead of empty image grids. */
+section:has(.grid div > img) .grid {
+  display: none !important;
+}
+section:has(.grid div > img)::after {
+  content: "Discover how our spaces support student development and help every learner thrive.";
+  display: block;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: .75rem;
+  background: var(--paper);
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* Remove leftover map lightboxes. */
+body:has(iframe) .fixed.inset-0:has(iframe) {
+  display: none !important;
+}
+
+/* Profile thumbnails are omitted; keep their surrounding records readable. */
+.portal-main img, .portal-sidebar img {
+  display: none !important;
+}
+
+/* Avoid large blank hero gaps after media removal. */
+section:has(> img), section:has(> video) {
+  background-color: var(--ink) !important;
+}
+
+.about-page {
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+}
+.about-page > section {
+  background: var(--cream) !important;
+  border-color: var(--line) !important;
+}
+.about-page > section:nth-of-type(3),
+.about-page > section:nth-of-type(6),
+.about-page > section:nth-of-type(7) {
+  background: var(--cream-deep) !important;
+}
+.about-page .text-white,
+.about-page .text-slate-100,
+.about-page .text-slate-200 {
+  color: var(--ink) !important;
+}
+.about-page .text-slate-300,
+.about-page .text-slate-400 {
+  color: var(--muted) !important;
+}
+.about-page .bg-blue-950,
+.about-page .bg-blue-950\/80,
+.about-page .bg-blue-950\/60,
+.about-page .bg-slate-900 {
+  background-color: var(--paper) !important;
+}
+.about-page .bg-blue-900,
+.about-page .bg-blue-900\/80,
+.about-page .bg-blue-900\/60,
+.about-page .bg-blue-900\/40,
+.about-page .bg-blue-900\/30,
+.about-page .bg-blue-900\/20,
+.about-page .bg-slate-800 {
+  background-color: var(--cream-deep) !important;
+}
+.about-page .about-hero-overlay {
+  background: linear-gradient(90deg, rgb(244 240 231 / .88), rgb(244 240 231 / .62) 52%, rgb(244 240 231 / .08)) !important;
+}
+.about-page .about-cta-decoration {
+  display: none !important;
+}
+.about-page a.bg-emerald-500,
+.about-page button.bg-emerald-500 {
+  background: var(--accent) !important;
+  color: var(--ink) !important;
+}
+.about-page a.bg-emerald-500:hover,
+.about-page button.bg-emerald-500:hover {
+  background: var(--accent-dark) !important;
+  color: var(--paper) !important;
+}
+.about-page .visit-modal {
+  background: rgb(23 23 21 / .55) !important;
+}
+.about-page .visit-modal > div {
+  background: var(--paper) !important;
+  border: 1px solid var(--line);
+}
+.about-page > section:nth-of-type(2):has(.grid div > img)::after {
+  content: "Explore Our Learning Culture";
+  max-width: 46rem;
+  padding: 1.5rem 2rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 clamp(1.7rem, 3vw, 2.4rem)/1.25 var(--font-serif);
+  border: 0;
+  text-align: center;
+}
+.about-page > section:nth-of-type(5):has(.grid div > img)::after {
+  content: "Meet the educators and mentors who guide our students every day.";
+}
+.about-page > section:nth-of-type(6):has(.grid div > img)::after {
+  content: "Discover the spaces that support focused study, creativity, and student wellbeing.";
+}
+
+/* Apply the About page's cream-and-charcoal palette consistently site-wide. */
+body, #root, main, .portal-shell, .portal-main {
+  background-color: var(--cream) !important;
+  color: var(--ink) !important;
+}
+.bg-blue-950, .bg-blue-950\/90, .bg-blue-950\/80, .bg-blue-950\/60,
+.bg-blue-950\/50, .bg-blue-950\/40, .bg-slate-950,
+.bg-slate-900, .bg-slate-900\/90, .bg-slate-900\/70, .bg-slate-900\/60,
+.bg-slate-900\/50, .bg-slate-900\/40 {
+  background-color: var(--paper) !important;
+}
+.bg-blue-900, .bg-blue-900\/80, .bg-blue-900\/60, .bg-blue-900\/50,
+.bg-blue-900\/40, .bg-blue-900\/30, .bg-blue-900\/20,
+.bg-slate-800, .bg-slate-700, .bg-blue-800 {
+  background-color: var(--cream-deep) !important;
+}
+.text-white, .text-slate-100, .text-slate-200, .text-slate-900,
+.text-slate-800, .text-slate-700, .text-blue-50, .text-blue-100,
+.text-blue-900, .text-blue-950 {
+  color: var(--ink) !important;
+}
+.text-slate-300, .text-slate-400, .text-slate-500, .text-slate-600,
+.text-blue-600, .text-blue-700 {
+  color: var(--muted) !important;
+}
+.portal-sidebar {
+  background: var(--cream-deep) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+.portal-sidebar .text-white, .portal-sidebar .text-blue-50\/72,
+.portal-sidebar .text-blue-100\/65, .portal-sidebar .text-blue-100\/50,
+.portal-sidebar .text-blue-100\/60, .portal-sidebar .text-blue-100\/55 {
+  color: var(--ink) !important;
+}
+.portal-sidebar .bg-white\/10, .portal-sidebar .bg-white\/8 {
+  background-color: var(--paper) !important;
+}
+.portal-sidebar .border-white\/10, .portal-sidebar .border-white\/15 {
+  border-color: var(--line) !important;
+}
+.bg-emerald-500, .bg-emerald-400, .bg-blue-600, .bg-blue-700,
+button.bg-emerald-500, a.bg-emerald-500,
+button.bg-emerald-400, a.bg-emerald-400 {
+  background-color: var(--accent) !important;
+  color: var(--ink) !important;
+}
+.bg-emerald-500:hover, .bg-emerald-400:hover,
+button.bg-emerald-500:hover, a.bg-emerald-500:hover,
+button.bg-emerald-400:hover, a.bg-emerald-400:hover {
+  background-color: var(--accent-dark) !important;
+  color: var(--paper) !important;
+}
+.about-page .facility-card {
+  background: var(--paper) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 8px 24px rgb(23 23 21 / .06);
+}
+.about-page .facility-card .border-t {
+  border-color: var(--line) !important;
+}
+.about-page > section:nth-of-type(2):has(.grid div > img)::after {
+  content: none;
+}
+main section:has(> img), main section:has(> video) {
+  background: var(--cream) !important;
+}
+main section[class*="bg-gradient"] {
+  background: var(--cream-deep) !important;
+}
+
+.home-page .home-hero {
+  background: #171715 !important;
+}
+.academics-hero h1,
+.academics-hero .text-white,
+.campus-life-hero h1,
+.campus-life-hero .text-white,
+.login-page .login-title,
+.login-page .text-white {
+  color: #fff !important;
+  text-shadow: 0 2px 14px rgb(0 0 0 / .9);
+}
+.academics-hero .text-slate-300,
+.campus-life-hero .text-slate-300,
+.login-page .text-slate-300,
+.login-page .text-slate-400,
+.login-page .text-slate-500 {
+  color: rgb(255 255 255 / .92) !important;
+  text-shadow: 0 2px 10px rgb(0 0 0 / .8);
+}
+.login-page .login-card {
+  background: rgb(23 23 21 / .82) !important;
+  border: 1px solid rgb(255 255 255 / .22) !important;
+  backdrop-filter: blur(12px);
+}
+.login-page .login-card button[type="submit"] {
+  background: var(--accent) !important;
+  color: var(--ink) !important;
+}
+.login-page .login-card button[type="submit"]:hover {
+  background: var(--accent-dark) !important;
+  color: var(--paper) !important;
+}
+.login-page .login-card input {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+.home-page .home-hero-content,
+.home-page .home-hero-content h1,
+.home-page .home-hero-content p {
+  color: #fff !important;
+  text-shadow: 0 2px 14px rgb(0 0 0 / .9);
+}
+.home-page .home-hero-content .home-hero-accent {
+  color: #f2d394 !important;
+}
+.student-dashboard-welcome {
+  background: linear-gradient(110deg, #fffefa, #f3eddf) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+.student-dashboard-welcome .student-dashboard-welcome-title {
+  color: var(--ink) !important;
+}
+.student-dashboard-welcome .student-profile-avatar,
+.admin-admission-applicant-avatar {
+  display: flex !important;
+}
+.student-dashboard-welcome .student-profile-avatar img,
+.admin-admission-applicant-avatar img {
+  display: block !important;
+}
+body:has(.home-page) header {
+  background: linear-gradient(to bottom, rgb(0 0 0 / .72), rgb(0 0 0 / .2)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body:has(.home-page) header.is-scrolled {
+  background: var(--paper) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 6px 20px rgb(23 23 21 / .12) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+.public-navbar-header:not(.is-scrolled) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.public-navbar-header.is-scrolled {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  background: var(--paper) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 6px 20px rgb(23 23 21 / .12) !important;
+}
+.public-navbar-header.is-scrolled a > span {
+  color: var(--ink) !important;
+  text-shadow: none !important;
+}
+body:has(.home-page) header:not(.is-scrolled) a > span:first-child {
+  color: #fff !important;
+}
+body:has(.home-page) header:not(.is-scrolled) a > span:nth-child(2) {
+  color: #f2d394 !important;
+}
+body:has(.academics-hero) .public-navbar-header:not(.is-scrolled) a > span:first-child,
+body:has(.campus-life-hero) .public-navbar-header:not(.is-scrolled) a > span:first-child {
+  color: #fff !important;
+  text-shadow: 0 2px 8px rgb(0 0 0 / .9);
+}
+body:has(.academics-hero) .public-navbar-header:not(.is-scrolled) a > span:nth-child(2),
+body:has(.campus-life-hero) .public-navbar-header:not(.is-scrolled) a > span:nth-child(2) {
+  color: #f2d394 !important;
+  text-shadow: 0 2px 6px rgb(0 0 0 / .9);
+}
+body:has(.login-page) .public-navbar-header:not(.is-scrolled) a > span:first-child {
+  color: #fff !important;
+  text-shadow: 0 2px 8px rgb(0 0 0 / .9);
+}
+body:has(.login-page) .public-navbar-header:not(.is-scrolled) a > span:nth-child(2) {
+  color: #f2d394 !important;
+  text-shadow: 0 2px 6px rgb(0 0 0 / .9);
+}
+.home-page .home-campus-card p {
+  color: #fff !important;
+  text-shadow: 0 2px 8px rgb(0 0 0 / .6);
+}
+.home-page .home-campus-card p:first-child {
+  color: #f2d394 !important;
+}

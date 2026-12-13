@@ -1,0 +1,71 @@
+import { useState, useEffect, useCallback } from 'react';
+import AuthContext from './auth-context';
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [token, setToken] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // FIX C1: Check both storages on boot
+    const storedToken = localStorage.getItem('token') || sessionStorage.getItem('token');
+    const storedUser = localStorage.getItem('user') || sessionStorage.getItem('user');
+
+    if (storedToken && storedUser) {
+      try {
+        setToken(storedToken);
+        setUser(JSON.parse(storedUser));
+      } catch (error) {
+        console.error('Failed to parse stored user:', error);
+        localStorage.clear();
+        sessionStorage.clear();
+      }
+    }
+    setLoading(false);
+  }, []);
+
+  const login = useCallback((userData, authToken, rememberMe = true) => {
+    const storage = rememberMe ? localStorage : sessionStorage; // Key line
+    const otherStorage = rememberMe ? sessionStorage : localStorage;
+
+    otherStorage.removeItem('token');
+    otherStorage.removeItem('user');
+
+    storage.setItem('token', authToken);
+    storage.setItem('user', JSON.stringify(userData));
+    setToken(authToken);
+    setUser(userData);
+  }, []);
+
+  const logout = useCallback(() => {
+    // FIX C1: Clear both
+    localStorage.clear();
+    sessionStorage.clear();
+    setToken(null);
+    setUser(null);
+  }, []);
+
+  const completePasswordChange = useCallback(() => {
+    if (!user) return;
+    const updatedUser = { ...user, mustChangePassword: false };
+    const storage = localStorage.getItem('token') ? localStorage : sessionStorage;
+    storage.setItem('user', JSON.stringify(updatedUser));
+    sessionStorage.removeItem('passwordChangeRequired');
+    setUser(updatedUser);
+  }, [user]);
+
+  const hasRole = useCallback((role) => user?.role === role, [user]);
+
+  const value = {
+    user,
+    token,
+    loading,
+    isAuthenticated: !!token && !!user,
+    login,
+    logout,
+    hasRole,
+    completePasswordChange,
+  };
+
+  return <AuthContext.Provider value={value}>{!loading && children}</AuthContext.Provider>;
+};
