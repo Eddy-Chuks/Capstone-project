@@ -16,7 +16,16 @@ node_modules
 dist
 dist-ssr
 *.local
-/src/assets/
+/src/assets/*
+!/src/assets/pexels-cottonbro-5158945.jpg
+!/src/assets/pexels-cottonbro-7395467.jpg
+!/src/assets/pexels-franco-monsalvo-252430633-38455235.jpg
+!/src/assets/pexels-gera-cejas-3616330-37758623.jpg
+!/src/assets/pexels-gera-cejas-3616330-37762503.jpg
+!/src/assets/pexels-ketut-subiyanto-4560076.jpg
+!/src/assets/pexels-mikhail-nilov-9242810.jpg
+!/src/assets/pexels-safari-consoler-3290243-19501079.jpg
+!/src/assets/pexels-sun-286671774-30562665.jpg
 
 # Editor directories and files
 .vscode/*
