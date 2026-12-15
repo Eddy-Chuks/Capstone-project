@@ -1,8 +1,24 @@
 import axios from "axios";
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  "https://capstone-project-2egb.onrender.com/api";
+const deployedApiBaseUrl = "https://capstone-project-2egb.onrender.com/api";
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+const isAbsoluteApiBaseUrl = (url) => /^https?:\/\//i.test(url);
+
+if (
+  import.meta.env.PROD &&
+  configuredApiBaseUrl &&
+  !isAbsoluteApiBaseUrl(configuredApiBaseUrl)
+) {
+  console.warn(
+    "VITE_API_BASE_URL must be an absolute URL in production; using the deployed backend URL.",
+  );
+}
+
+export const API_BASE_URL = import.meta.env.PROD
+  ? configuredApiBaseUrl && isAbsoluteApiBaseUrl(configuredApiBaseUrl)
+    ? configuredApiBaseUrl
+    : deployedApiBaseUrl
+  : configuredApiBaseUrl || "/api";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
