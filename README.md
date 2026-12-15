@@ -57,6 +57,8 @@ VITE_API_BASE_URL=http://localhost:5000/api
 
 The frontend's Vite development proxy can also be used instead by setting `VITE_API_PROXY_TARGET=http://localhost:5000` and leaving `VITE_API_BASE_URL` unset. `CLIENT_URL` should contain the deployed frontend origin in production; multiple allowed origins can be comma-separated.
 
+The deployed frontend defaults to `https://capstone-project-2egb.onrender.com/api`. To override it, set `VITE_API_BASE_URL` in the frontend deployment environment and rebuild.
+
 ## Run locally
 
 Start the backend in one terminal:

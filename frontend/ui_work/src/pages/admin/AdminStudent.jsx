@@ -1,15 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { getStudents, approveStudent, rejectStudent, toggleStudentActive, deleteStudent, updateStudent } from '../../services/api';
+import { API_BASE_URL, getStudents, approveStudent, rejectStudent, toggleStudentActive, deleteStudent, updateStudent } from '../../services/api';
 import { toast } from 'sonner';
 import { CheckCircle, XCircle, Loader2, UserPlus, Search, Edit, Trash2, TrendingUp, Ban, ShieldOff, Shield } from 'lucide-react';
 import EditStudentModal from './EditStudentModal';
 
-const API_URL = new URL(
-  import.meta.env.VITE_API_BASE_URL || '/api',
-  window.location.origin,
-).origin;
+const API_URL = new URL(API_BASE_URL, window.location.origin).origin;
 
 const AdminStudents = () => {
   const [students, setStudents] = useState([]);
