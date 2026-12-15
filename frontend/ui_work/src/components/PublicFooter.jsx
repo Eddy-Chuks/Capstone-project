@@ -50,11 +50,11 @@ const Footer = () => {
 
             {/* Contact Info */}
             <div className="space-y-3 pt-2">
-              <a href="tel:08038445230" className="flex items-center gap-3 text-sm hover:text-emerald-400 transition group">
-                <Phone className="w-4 h-4 text-emerald-400" /> 08038445230
+              <a href="tel:08107622991" className="flex items-center gap-3 text-sm hover:text-emerald-400 transition group">
+                <Phone className="w-4 h-4 text-emerald-400" /> 08107622991
               </a>
-              <a href="mailto:victony760@gmail.com" className="flex items-center gap-3 text-sm hover:text-emerald-400 transition group">
-                <Mail className="w-4 h-4 text-emerald-400" /> victony760@gmail.com
+              <a href="mailto:eddychuks03@gmail.com" className="flex items-center gap-3 text-sm hover:text-emerald-400 transition group">
+                <Mail className="w-4 h-4 text-emerald-400" /> eddychuks03@gmail.com
               </a>
               <div className="flex items-start gap-3 text-sm text-slate-400">
                 <MapPin className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" />

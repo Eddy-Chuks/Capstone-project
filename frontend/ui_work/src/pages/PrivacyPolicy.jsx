@@ -74,7 +74,7 @@ const PrivacyPolicy = () => {
               If you have questions about this policy, contact us at:
             </p>
             <p className="font-semibold text-emerald-400">
-              Email: victony760@gmail.com <br />
+              Email: eddychuks03@gmail.com <br />
               Address:No 15 Allen Avenue, Ikeja, Lagos, Nigeria
             </p>
           </Section>

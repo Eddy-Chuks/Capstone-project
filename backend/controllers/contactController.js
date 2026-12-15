@@ -15,7 +15,7 @@ export const submitContact = async (req, res) => {
     });
 
     await sendEmail({
-      to: process.env.CONTACT_EMAIL || "victony760@gmail.com",
+      to: process.env.CONTACT_EMAIL || "eddychuks03@gmail.com",
       replyTo: email,
       subject: subject || `Website message from ${fullName}`,
       html: `

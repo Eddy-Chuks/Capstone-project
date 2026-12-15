@@ -89,7 +89,7 @@ const Contact = () => {
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} transition={{ delay: 0.2 }} className="lg:col-span-2 space-y-6">
-            {[{ icon: <MapPin className="w-6 h-6" />, title: 'Visit Our Campus', text: 'No 15 Allen Avenue, Ikeja, Lagos, Nigeria' }, { icon: <Phone className="w-6 h-6" />, title: 'Call Us', text: '08038445230' }, { icon: <Mail className="w-6 h-6" />, title: 'Email Us', text: 'victony760@gmail.com' }, { icon: <Clock className="w-6 h-6" />, title: 'Office Hours', text: 'Mon - Fri: 8:00 AM - 4:00 PM\nSat: 9:00 AM - 1:00 PM' }].map((item, idx) => (
+            {[{ icon: <MapPin className="w-6 h-6" />, title: 'Visit Our Campus', text: 'No 15 Allen Avenue, Ikeja, Lagos, Nigeria' }, { icon: <Phone className="w-6 h-6" />, title: 'Call Us', text: '08107622991' }, { icon: <Mail className="w-6 h-6" />, title: 'Email Us', text: 'eddychuks03@gmail.com' }, { icon: <Clock className="w-6 h-6" />, title: 'Office Hours', text: 'Mon - Fri: 8:00 AM - 4:00 PM\nSat: 9:00 AM - 1:00 PM' }].map((item, idx) => (
               <div key={idx} className="bg-blue-900/20 border border-blue-900/60 p-6 rounded-lg hover:border-emerald-500/30 transition">
                 <div className="flex items-start gap-4"><div className="text-emerald-400 mt-1">{item.icon}</div><div><h3 className="font-serif text-lg font-bold text-white">{item.title}</h3><p className="text-slate-300 text-sm whitespace-pre-line mt-1">{item.text}</p></div></div>
               </div>
